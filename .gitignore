@@ -2,6 +2,9 @@
 *.exe
 /Go/
 
+# Build-Ausgabe
+out/
+
 # Persönliche Budgetdaten nie einchecken
 *.json
 *.bak
