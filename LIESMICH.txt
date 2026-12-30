@@ -1,0 +1,80 @@
+BUDGET – Desktop-App für Windows 10/11
+=======================================
+
+Starten
+-------
+Doppelklick auf Budget.exe. Die App öffnet sich in einem eigenen Fenster.
+Eine Installation ist nicht nötig. Die App braucht Microsoft Edge, das auf
+Windows 11 immer vorhanden ist.
+
+Beim ersten Start kann Windows melden: «Der Computer wurde durch Windows
+geschützt». Die Datei ist nicht digital signiert. Klicken Sie auf
+«Weitere Informationen» → «Trotzdem ausführen».
+
+Budget-Dateien
+--------------
+Die App arbeitet mit der Datei, die Sie öffnen. Name und Pfad stehen oben.
+  - «Datei öffnen …» lädt eine Budget-Datei (.json).
+  - Jede Änderung wird automatisch in diese Datei gespeichert. Der vorherige
+    Stand liegt daneben als <Dateiname>.bak.
+  - «Speichern unter …» speichert in eine andere Datei. Ab dann arbeitet die
+    App mit dieser.
+  - «Neu» beginnt ein leeres Budget. Es ist erst gespeichert, wenn Sie mit
+    «Speichern unter …» eine Datei gewählt haben.
+Beim Start öffnet die App die zuletzt benutzte Datei. Wurde die Datei
+inzwischen von einem anderen Programm geändert, gelöscht oder verschoben,
+fragt die App nach, statt sie zu überschreiben.
+
+In %APPDATA%\BudgetApp\settings.json merkt sich die App nur den Pfad der
+zuletzt benutzten Datei. Versionen bis 2026.12.29.D speicherten die Daten fest
+in %APPDATA%\BudgetApp\budget.json. Diese Datei wird nicht mehr automatisch
+benutzt. Sie können sie mit «Datei öffnen …» öffnen und mit «Speichern unter …»
+an einem Ort Ihrer Wahl ablegen.
+
+Daten kopieren / einfügen
+-------------------------
+Ganz unten in der App:
+  - «Daten anzeigen & kopieren» kopiert alle Daten als Text.
+  - «Als Tabelle (CSV) kopieren» kopiert alle Positionen. Diese lassen sich
+    danach in Excel einfügen.
+  - «Eingefügte Daten laden» ersetzt den Inhalt der geöffneten Datei.
+
+Einkommen im Zeitraum
+---------------------
+Zuoberst steht das Einkommen für den Zeitraum, der unter der Summary-Tabelle
+bei «Report von» und «bis» gewählt ist (gleicher Wert wie im PDF-Report).
+
+Deaktivieren
+------------
+Mit dem Schalter «Aktiv» lassen sich Gruppen, Untergruppen, Positionen und
+Einkommen einzeln ausschalten. Deaktivierte Einträge bleiben gespeichert, sind
+durchgestrichen und zählen in keiner Summe mit. Beim Wiedereinschalten einer
+Gruppe oder Untergruppe bleiben einzeln deaktivierte Einträge darin deaktiviert.
+Zuoberst steht, wie viel Einnahmen und Ausgaben pro Jahr dadurch nicht
+berücksichtigt sind. Der PDF-Report zeigt dasselbe für den Zeitraum.
+
+Reihenfolge ändern
+------------------
+Gruppen (in der Summary-Tabelle, Spalte «Reihenfolge») sowie Untergruppen und
+Positionen (links neben dem Namen) lassen sich von Hand sortieren. Positionen
+bleiben dabei in ihrer Untergruppe:
+  - mit den Pfeilen ↑ und ↓ um einen Platz verschieben
+  - oder am Griff ⠿ mit der Maus an die gewünschte Stelle ziehen
+Die Reihenfolge wird gespeichert und gilt auch für PDF-Report und CSV.
+«Rückgängig» macht eine Verschiebung wieder rückgängig.
+
+PDF-Report
+----------
+Unter der Summary-Tabelle wählen Sie bei «Report von» und «bis» den ersten
+und letzten Monat und klicken auf «PDF-Report erstellen». Das PDF landet im
+Download-Ordner.
+  - Seite 1: Zusammenfassung (Kennzahlen, alle Gruppen, Einkommen)
+  - ab Seite 2: je Gruppe eine Seite (lange Gruppen gehen auf der nächsten
+    Seite weiter)
+Beträge im Zeitraum = Jahresbetrag × Anzahl Monate ÷ Monate pro Jahr.
+Zusätzliche Jahreseinkommen (z. B. 13. Monatslohn) werden anteilig gerechnet.
+
+Beenden
+-------
+Schliessen Sie einfach das Fenster. Der Hintergrunddienst beendet sich
+spätestens nach 3 Minuten von selbst.

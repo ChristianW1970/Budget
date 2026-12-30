@@ -1,0 +1,10 @@
+# Gebaute Programme und Go-Compiler
+*.exe
+/Go/
+
+# Persönliche Budgetdaten nie einchecken
+*.json
+*.bak
+*.tmp
+*.csv
+*.pdf
