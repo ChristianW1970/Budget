@@ -44,6 +44,15 @@ Einkommen im Zeitraum
 Zuoberst steht das Einkommen für den Zeitraum, der unter der Summary-Tabelle
 bei «Report von» und «bis» gewählt ist (gleicher Wert wie im PDF-Report).
 
+Totale pro Gruppe und Untergruppe
+---------------------------------
+Neben dem Schalter «Aktiv» einer Gruppe stehen:
+  - «Total pro Monat»: alle Positionen der Gruppe, mit und ohne DA
+  - «Total pro Monat DA»: nur die Positionen mit eingeschaltetem DA
+Im Kopf jeder Untergruppe steht dasselbe für ihre Positionen:
+«Total pro Monat … · davon DA …». Ganz rechts steht die Summe pro Jahr.
+Alle Beträge sind auf den Monat umgerechnet. Deaktivierte Einträge zählen nicht.
+
 Deaktivieren
 ------------
 Mit dem Schalter «Aktiv» lassen sich Gruppen, Untergruppen, Positionen und

@@ -37,7 +37,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outli
 input.num{text-align:right;font-variant-numeric:tabular-nums}input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--acc)}
 button{font:inherit;font-size:14px;cursor:pointer;min-height:40px;padding:8px 12px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
 button.pri{background:var(--acc);color:var(--bg);border-color:var(--acc)}button.x{background:none;border:0;color:var(--mute);font-size:20px;min-width:40px;padding:0}button.x:hover{color:var(--neg)}
-.ghead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.ghead input{font:600 22px Spectral,serif;max-width:420px}
+.ghead{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.ghead input{font:600 22px Spectral,serif;max-width:420px}
 .sg{border:1px solid var(--line);margin:14px 0;background:var(--bg)}
 .sgh{display:flex;gap:10px;align-items:center;padding:8px 10px;background:var(--soft)}.sgh input{font-weight:600;background:transparent;border-color:transparent}.sgh input:hover{border-color:var(--line)}
 .sgh .n{font-weight:600;margin-left:auto}
@@ -57,7 +57,7 @@ pre,.scroll{overflow-x:auto}
 .rep{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-left:auto}.rep label{font-size:13px;color:var(--mute);display:grid;gap:2px}.rep input{width:auto;min-width:150px}
 /* Aktiv-Schalter; .off = zählt nicht in der Berechnung */
 input.sw[type=checkbox]{appearance:none;flex:none;width:36px;height:20px;min-height:20px;padding:0;margin:0;border:1px solid var(--mute);border-radius:10px;background:var(--bg);cursor:pointer;vertical-align:middle;position:relative}input.sw[type=checkbox]::after{content:'';position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--mute)}input.sw[type=checkbox]:checked{background:var(--acc);border-color:var(--acc)}input.sw[type=checkbox]:checked::after{left:18px;background:var(--bg)}
-.sgh .n,.sgh .x{flex:none}.ghead input:not(.sw){max-width:300px}
+.sgh .n,.sgh .x{flex:none}.sgh .sgt{font-weight:400;margin:0 14px}@media(max-width:800px){.sgh{flex-wrap:wrap}.sgh input:not(.sw){flex:1 1 50%}.sgh .sgt{margin:0;flex:1 1 100%;order:1}}.ghead input:not(.sw){max-width:300px}
 .file{margin:8px 0 0;font-size:14px;overflow-wrap:anywhere}.file b{font-size:16px}.file span{color:var(--mute)}
 .ban{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin-top:16px;padding:12px 14px;border:1px solid var(--acc);border-left-width:5px;background:var(--soft)}.ban[hidden]{display:none}.ban.warn{border-color:var(--neg)}.ban p{margin:0;flex:1 1 320px;overflow-wrap:anywhere}
 .swl{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);flex:none;cursor:pointer}
@@ -122,11 +122,11 @@ const yr=it=>{const p=PER.find(q=>q[0]===it.p);return p&&it.b!=null?(+it.b)*p[1]
 /* off = deaktiviert. Jede Ebene hat ihr eigenes Flag; Summen je Ebene enthalten nur aktive Kinder. */
 function calc(){
   const mpy=+S.meta.mpy||12;let offExp=0,anyOff=false;
-  const gs=S.groups.map(g=>{let pa=0,da=0;if(g.off)anyOff=true;
-    const subs=g.subs.map(s=>{let t=0;if(s.off)anyOff=true;
-      for(const it of s.items){const y=yr(it);if(it.off)anyOff=true;if(g.off||s.off||it.off)offExp+=y;if(it.off)continue;t+=y;if(it.da&&!s.off)da+=y}
-      if(!s.off)pa+=t;return t});
-    return{pa,dapm:da/mpy,subs,off:!!g.off}});
+  const gs=S.groups.map(g=>{let pa=0,da=0;const subsDA=[];if(g.off)anyOff=true;
+    const subs=g.subs.map(s=>{let t=0,d=0;if(s.off)anyOff=true;
+      for(const it of s.items){const y=yr(it);if(it.off)anyOff=true;if(g.off||s.off||it.off)offExp+=y;if(it.off)continue;t+=y;if(it.da)d+=y}
+      if(!s.off){pa+=t;da+=d}subsDA.push(d/mpy);return t});
+    return{pa,dapm:da/mpy,subs,subsDA,off:!!g.off}});
   const act=gs.filter(g=>!g.off),tot=act.reduce((a,g)=>a+g.pa,0),totDA=act.reduce((a,g)=>a+g.dapm,0);
   gs.forEach(g=>{g.share=tot&&!g.off?g.pa/tot:0});
   gs.forEach(g=>{g.rank=g.off?null:1+act.filter(o=>o.share>g.share).length});
@@ -166,8 +166,8 @@ function chips(){
 function group(c){
   const g=S.groups[cur];if(!g){$('group').innerHTML='<p class="empty">Noch keine Gruppe. Legen Sie oben eine an.</p>';return}
   const r=c.gs[cur];$('group').className=g.off?'off':'';
-  $('group').innerHTML=`<div class="ghead"><input data-k="gname" value="${esc(g.name)}" aria-label="Name der Gruppe">${swl(g,'G',cur)}<span class="n" style="margin-left:auto">pro Jahr <b data-c="gpa">${fmt(r.pa)}</b> · Akonto pM <b data-c="gda">${fmt(r.dapm)}</b></span><button data-a="delG">Gruppe löschen</button></div>`+
-  g.subs.map((s,si)=>`<div class="sg ${s.off?'off':''}" data-z="S" data-s="${si}"><div class="sgh">${ord('S',si,g.subs.length)}<input data-k="sname" data-s="${si}" value="${esc(s.name)}" aria-label="Name der Untergruppe">${swl(s,'S',si)}<span class="n" data-c="s${si}">${fmt(r.subs[si])}</span><button class="x" data-a="delS" data-s="${si}" title="Untergruppe löschen">×</button></div>
+  $('group').innerHTML=`<div class="ghead"><input data-k="gname" value="${esc(g.name)}" aria-label="Name der Gruppe">${swl(g,'G',cur)}<span class="n">Total pro Monat <b data-c="gpm">${fmt(r.pa/c.mpy)}</b></span><span class="n">Total pro Monat DA <b data-c="gda">${fmt(r.dapm)}</b></span><span class="n">pro Jahr <b data-c="gpa">${fmt(r.pa)}</b></span><button data-a="delG" style="margin-left:auto">Gruppe löschen</button></div>`+
+  g.subs.map((s,si)=>`<div class="sg ${s.off?'off':''}" data-z="S" data-s="${si}"><div class="sgh">${ord('S',si,g.subs.length)}<input data-k="sname" data-s="${si}" value="${esc(s.name)}" aria-label="Name der Untergruppe"><span class="n sgt">Total pro Monat <b data-c="sm${si}">${fmt(r.subs[si]/c.mpy)}</b> · davon DA <b data-c="sd${si}">${fmt(r.subsDA[si])}</b></span>${swl(s,'S',si)}<span class="n" title="Summe pro Jahr" data-c="s${si}">${fmt(r.subs[si])}</span><button class="x" data-a="delS" data-s="${si}" title="Untergruppe löschen">×</button></div>
   <table class="stack"><thead><tr><th>Position</th><th class="n">Betrag</th><th>Periodizität</th><th style="text-align:center">DA</th><th class="n">pro Jahr</th><th class="n">pro Monat</th><th>Aktiv</th><th></th></tr></thead><tbody>`+
   (s.items.length?s.items.map((it,ii)=>{const y=yr(it);return`<tr class="${it.off?'off':''}" data-z="I" data-s="${ii}" data-p="${si}"><td><div class="row" style="flex-wrap:nowrap">${ord('I',ii,s.items.length,si)}<input data-k="n" data-s="${si}" data-i="${ii}" value="${esc(it.n)}" aria-label="Position"></div></td><td class="c-b"><input class="num" inputmode="decimal" data-k="b" data-s="${si}" data-i="${ii}" value="${it.b==null?'':esc(it.b)}" aria-label="Betrag"></td><td class="c-p"><select data-k="p" data-s="${si}" data-i="${ii}" aria-label="Periodizität"><option value=""></option>${PER.map(p=>`<option ${p[0]===it.p?'selected':''}>${p[0]}</option>`).join('')}</select></td><td class="c-da"><input type="checkbox" data-k="da" data-s="${si}" data-i="${ii}" ${it.da?'checked':''} aria-label="Dauerauftrag"></td><td class="n" data-c="y${si}_${ii}">${fmt(y)}</td><td class="n" data-c="m${si}_${ii}">${fmt(y/c.mpy)}</td><td>${sw(it,'I',si,ii)}</td><td><button class="x" data-a="delI" data-s="${si}" data-i="${ii}" title="Position löschen">×</button></td></tr>`}).join(''):`<tr><td colspan="8" class="empty">Keine Positionen</td></tr>`)+
   `</tbody></table><div style="padding:8px 10px"><button data-a="addI" data-s="${si}">+ Position</button></div></div>`).join('')+
@@ -183,7 +183,7 @@ function metaUI(){$('meta').innerHTML=META.map(([k,l])=>`<label>${l}<input class
 function refresh(){
   const c=calc();kpis(c);summary(c);
   const r=c.gs[cur];const set=(k,v)=>{const e=document.querySelector(`[data-c="${k}"]`);if(e)e.textContent=v};
-  if(r){set('gpa',fmt(r.pa));set('gda',fmt(r.dapm));S.groups[cur].subs.forEach((s,si)=>{set('s'+si,fmt(r.subs[si]));s.items.forEach((it,ii)=>{const y=yr(it);set(`y${si}_${ii}`,fmt(y));set(`m${si}_${ii}`,fmt(y/c.mpy))})})}
+  if(r){set('gpa',fmt(r.pa));set('gpm',fmt(r.pa/c.mpy));set('gda',fmt(r.dapm));S.groups[cur].subs.forEach((s,si)=>{set('s'+si,fmt(r.subs[si]));set('sm'+si,fmt(r.subs[si]/c.mpy));set('sd'+si,fmt(r.subsDA[si]));s.items.forEach((it,ii)=>{const y=yr(it);set(`y${si}_${ii}`,fmt(y));set(`m${si}_${ii}`,fmt(y/c.mpy))})})}
   set('inc_monthly',fmt(c.incM));set('inc_annual',fmt(c.incA-c.incM*c.mpy));
   $('undo').disabled=!hist.length;
 }
