@@ -46,12 +46,13 @@ bei «Report von» und «bis» gewählt ist (gleicher Wert wie im PDF-Report).
 
 Totale pro Gruppe und Untergruppe
 ---------------------------------
-Neben dem Schalter «Aktiv» einer Gruppe stehen:
-  - «Total pro Monat»: alle Positionen der Gruppe, mit und ohne DA
-  - «Total pro Monat DA»: nur die Positionen mit eingeschaltetem DA
-Im Kopf jeder Untergruppe steht dasselbe für ihre Positionen:
-«Total pro Monat … · davon DA …». Ganz rechts steht die Summe pro Jahr.
-Alle Beträge sind auf den Monat umgerechnet. Deaktivierte Einträge zählen nicht.
+Neben dem Namen einer Gruppe stehen ihre Totale:
+  - «pro Monat»: alle Positionen der Gruppe, mit und ohne DA
+  - «davon DA»: nur die Positionen mit eingeschaltetem DA, pro Monat
+  - «pro Jahr»: alle Positionen der Gruppe
+Im Kopf jeder Untergruppe stehen dieselben drei Totale für ihre Positionen.
+Der PDF-Report zeigt dieselben Totale auf den Gruppenseiten. Deaktivierte
+Einträge zählen nicht.
 
 Deaktivieren
 ------------
@@ -60,7 +61,7 @@ Einkommen einzeln ausschalten. Deaktivierte Einträge bleiben gespeichert, sind
 durchgestrichen und zählen in keiner Summe mit. Beim Wiedereinschalten einer
 Gruppe oder Untergruppe bleiben einzeln deaktivierte Einträge darin deaktiviert.
 Zuoberst steht, wie viel Einnahmen und Ausgaben pro Jahr dadurch nicht
-berücksichtigt sind. Der PDF-Report zeigt dasselbe für den Zeitraum.
+berücksichtigt sind. Der PDF-Report zeigt dieselben Kennzahlen.
 
 Reihenfolge ändern
 ------------------

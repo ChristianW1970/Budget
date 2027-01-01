@@ -31,7 +31,7 @@ import (
 var indexHTML []byte
 
 const (
-	version = "2027.01.01.A"
+	version = "2027.01.01.G"
 	// Ältere Versionen (bis 2026.12.29.D) belegen 47811. Jede Version meldet sich mit eigener
 	// Kennung, damit nie die Oberfläche einer anderen, noch laufenden Version erscheint.
 	firstPort = 47812
